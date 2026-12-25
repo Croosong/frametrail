@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+results/
+comparison/
+control/
+*.csv
+report.json
+report.html
+.env

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FrameTrail / Lane test</title>
+<style>
+*{box-sizing:border-box}body{background:#0a1321;color:#ecf2fc;font:16px/1.65 system-ui;margin:6vh auto;width:min(92%,880px)}
+header,footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+h1{font-size:clamp(26px,5vw,42px);margin:0;letter-spacing:-1px}small{letter-spacing:2px;color:#61e0cd}
+canvas{margin:20px 0;width:100%;background:#101e31;border:1px solid #253751;border-radius:18px}
+button,a{background:#66e6ce;color:#091b27;font:inherit;font-weight:700;padding:10px 17px;border-radius:9px;border:0;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.45;cursor:default}p, label{color:#a7b9ce}input{accent-color:#5cd6c5}
+output{color:#adc4e1;font-variant-numeric:tabular-nums}code{color:#65ddc7}
+</style>
+<header><div><small>FRAMETRAIL / QA LAB</small><h1>轨道拾取测试</h1></div><output id="status">准备就绪</output></header>
+<canvas id="track" width="960" height="390" aria-label="三条轨道上的自动拾取场景"></canvas>
+<footer><label><input id="bug" type="checkbox"> 注入卡顿和一次计分错误</label>
+<button id="run">运行 600 帧</button><a id="save" hidden>下载 CSV</a></footer>
+<p>每 30 帧自动判定一次拾取，每第五次故意漏接。命中依次获得 10、20、30 分，之后每次 30 分，漏接重置连击。运行期间请保持页面可见。</p>
+<p>先下载正常记录，再勾选故障运行并下载。在同一目录执行<br>
+<code>python frametrail.py run.csv --baseline baseline.csv</code></p>
+<script src="lane.js"></script>
+</html>
